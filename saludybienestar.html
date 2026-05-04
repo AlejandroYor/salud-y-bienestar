@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salud y Bienestar — Quiropraxia & Medicina Alternativa Guatemala</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --canvas:   #FAFAF8;
+      --surface:  #FFFFFF;
+      --orange:   #E55A2B;
+      --orange-l: #F07346;
+      --blue:     #4A8FC4;
+      --blue-d:   #2E6A9C;
+      --ink:      #111111;
+      --ink-2:    #444440;
+      --ink-3:    #888884;
+      --rule:     rgba(0,0,0,0.07);
+      --font:     'Plus Jakarta Sans', sans-serif;
+      --serif:    'Newsreader', Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NOISE OVERLAY ──────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background: rgba(250,250,248,0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 100px;
+      padding: 0.55rem 0.55rem 0.55rem 1.5rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.9) inset;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #nav.scrolled {
+      background: rgba(250,250,248,0.96);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.09), 0 1px 0 rgba(255,255,255,0.9) inset;
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+    .nav-logo-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .nav-logo-text span { color: var(--blue); font-weight: 800; }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Button-in-Button CTA */
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--orange);
+      border: none;
+      border-radius: 100px;
+      padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.22s cubic-bezier(0.32,0.72,0,1), transform 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--orange-l); transform: translateY(-1px); }
+    .nav-btn:active { transform: scale(0.97); }
+
+    .btn-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      transition: transform 0.22s cubic-bezier(0.32,0.72,0,1), background 0.2s;
+    }
+    .nav-btn:hover .btn-icon { background: rgba(255,255,255,0.28); transform: translate(1px,-1px) scale(1.06); }
+
+    /* ── HAMBURGER MENU ─────────────────────────────────────── */
+    .ham-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      position: relative;
+      z-index: 300;
+    }
+    .ham-line {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.35s cubic-bezier(0.32,0.72,0,1), opacity 0.25s ease;
+      transform-origin: center;
+    }
+    .ham-btn.open .ham-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .ham-btn.open .ham-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .ham-btn.open .ham-line:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    #mob-menu {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(250,250,248,0.95);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      gap: 2.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.32,0.72,0,1);
+    }
+    #mob-menu.open { opacity: 1; pointer-events: all; }
+    #mob-menu a {
+      font-size: 2rem; font-weight: 700; color: var(--ink);
+      text-decoration: none;
+      transform: translateY(16px); opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), opacity 0.45s ease;
+    }
+    #mob-menu.open a { transform: translateY(0); opacity: 1; }
+    #mob-menu a:nth-child(1) { transition-delay: 0.08s; }
+    #mob-menu a:nth-child(2) { transition-delay: 0.13s; }
+    #mob-menu a:nth-child(3) { transition-delay: 0.18s; }
+    #mob-menu a:nth-child(4) { transition-delay: 0.23s; }
+    #mob-menu a:nth-child(5) { transition-delay: 0.28s; }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3.5rem;
+      gap: 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-left { padding-top: 5rem; }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(74,143,196,0.08);
+      border: 1px solid rgba(74,143,196,0.18);
+      border-radius: 100px;
+      padding: 0.3rem 0.85rem 0.3rem 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-d);
+      margin-bottom: 2rem;
+    }
+    .eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--orange);
+      animation: pulse 2.4s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.72)} }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 4.5vw, 5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--orange);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ink-2);
+      line-height: 1.8;
+      max-width: 46ch;
+      margin-bottom: 2.75rem;
+      font-weight: 400;
+    }
+
+    .hero-ctas { display: flex; gap: 0.875rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font);
+      font-size: 0.875rem; font-weight: 700;
+      color: #fff; background: var(--orange);
+      border: none; border-radius: 100px;
+      padding: 0.875rem 0.875rem 0.875rem 1.5rem;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.25s cubic-bezier(0.32,0.72,0,1), transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--orange-l); transform: translateY(-2px); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary .btn-icon { width: 32px; height: 32px; }
+    .btn-primary:hover .btn-icon { transform: translate(2px,-1px) scale(1.08); }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font);
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--blue-d);
+      background: rgba(74,143,196,0.08);
+      border: 1px solid rgba(74,143,196,0.2);
+      border-radius: 100px;
+      padding: 0.875rem 1.5rem;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.15s ease;
+    }
+    .btn-secondary:hover { background: rgba(74,143,196,0.13); border-color: rgba(74,143,196,0.35); transform: translateY(-2px); }
+
+    /* Double-Bezel Hero Image */
+    .hero-right {
+      padding-top: 5rem;
+      position: relative;
+    }
+
+    .dbl-bezel {
+      background: rgba(229,90,43,0.06);
+      border: 1px solid rgba(229,90,43,0.1);
+      border-radius: 2.75rem;
+      padding: 10px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.04);
+      position: relative;
+    }
+
+    .dbl-bezel-inner {
+      border-radius: calc(2.75rem - 0.625rem);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      position: relative;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.6);
+    }
+
+    .dbl-bezel-inner img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+      transition: transform 7s ease;
+    }
+    .dbl-bezel:hover .dbl-bezel-inner img { transform: scale(1); }
+
+    /* Floating stats cards — also double-bezel */
+    .hero-stat {
+      position: absolute;
+    }
+
+    .stat-shell {
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: 1.5rem;
+      padding: 6px;
+      box-shadow: 0 20px 48px rgba(0,0,0,0.10);
+    }
+
+    .stat-core {
+      background: #fff;
+      border-radius: calc(1.5rem - 0.375rem);
+      padding: 1.1rem 1.35rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .stat-core.dark {
+      background: var(--ink);
+    }
+
+    .stat-label { font-size: 0.68rem; font-weight: 600; color: var(--ink-3); margin-bottom: 0.2rem; }
+    .stat-core.dark .stat-label { color: rgba(255,255,255,0.45); }
+    .stat-val { font-size: 1.85rem; font-weight: 800; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+    .stat-core.dark .stat-val { color: #fff; font-size: 1.55rem; }
+    .stat-sub { font-size: 0.72rem; font-weight: 700; color: var(--orange); margin-top: 0.2rem; display: flex; align-items: center; gap: 0.35rem; }
+    .stat-core.dark .stat-sub { color: var(--blue); }
+
+    .hero-stat-a { bottom: -1.25rem; left: -2.5rem; }
+    .hero-stat-b { top: 3rem; right: -2rem; }
+
+    /* ── TRUST BAR ──────────────────────────────────────────── */
+    .trust-bar {
+      position: relative; z-index: 1;
+      background: var(--ink);
+      padding: 3.75rem 0;
+    }
+
+    .trust-inner {
+      max-width: 1400px; margin: 0 auto; padding: 0 3.5rem;
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem;
+    }
+
+    .trust-item {
+      border-left: 1px solid rgba(255,255,255,0.08);
+      padding-left: 2rem;
+    }
+    .trust-item:first-child { border-left: none; padding-left: 0; }
+
+    .trust-num {
+      font-family: var(--font);
+      font-size: 2.75rem; font-weight: 800;
+      color: #fff; line-height: 1; letter-spacing: -0.04em;
+    }
+    .trust-unit { color: var(--orange); }
+    .trust-label { font-size: 0.82rem; color: rgba(255,255,255,0.38); margin-top: 0.45rem; line-height: 1.5; }
+
+    /* ── SECTION COMMONS ────────────────────────────────────── */
+    .section-wrap {
+      max-width: 1400px; margin: 0 auto;
+      padding: 8rem 3.5rem;
+      position: relative; z-index: 1;
+    }
+
+    .s-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(229,90,43,0.07);
+      border: 1px solid rgba(229,90,43,0.14);
+      border-radius: 100px;
+      padding: 0.28rem 0.85rem 0.28rem 0.5rem;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.25rem;
+    }
+
+    .s-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--orange); }
+
+    .s-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.2vw, 3.25rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.07;
+      color: var(--ink);
+    }
+
+    .s-desc {
+      font-size: 1rem; color: var(--ink-2);
+      line-height: 1.8; max-width: 50ch;
+    }
+
+    /* ── SERVICES ───────────────────────────────────────────── */
+    .svc-header {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; margin-bottom: 4.5rem; align-items: end;
+    }
+
+    /* Asymmetric bento */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+    }
+
+    /* Double-Bezel service card outer shell */
+    .svc-shell {
+      background: rgba(0,0,0,0.025);
+      border: 1px solid rgba(0,0,0,0.055);
+      border-radius: 2.25rem;
+      padding: 8px;
+      transition: box-shadow 0.4s cubic-bezier(0.32,0.72,0,1), transform 0.4s cubic-bezier(0.32,0.72,0,1);
+    }
+    .svc-shell:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 60px rgba(0,0,0,0.09), 0 4px 16px rgba(0,0,0,0.05);
+    }
+
+    .svc-shell.hero-card { grid-row: 1/3; }
+
+    /* Double-Bezel service card inner core */
+    .svc-core {
+      background: var(--surface);
+      border-radius: calc(2.25rem - 0.5rem);
+      padding: 2.25rem;
+      height: 100%;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+      display: flex; flex-direction: column;
+    }
+
+    .svc-shell.hero-card .svc-core {
+      background: var(--orange);
+    }
+
+    .svc-shell.hero-card .svc-core .svc-name { color: #fff; }
+    .svc-shell.hero-card .svc-core .svc-desc { color: rgba(255,255,255,0.72); }
+
+    .svc-icon-wrap {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(229,90,43,0.09);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .svc-shell.hero-card .svc-icon-wrap { background: rgba(255,255,255,0.18); }
+    .svc-icon-wrap svg { width: 20px; height: 20px; }
+
+    .svc-name {
+      font-family: var(--serif);
+      font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em;
+      color: var(--ink); margin-bottom: 0.65rem; line-height: 1.2;
+    }
+
+    .svc-desc { font-size: 0.85rem; color: var(--ink-2); line-height: 1.75; }
+
+    .svc-link {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-size: 0.8rem; font-weight: 700;
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      margin-top: 1.75rem;
+    }
+    .svc-link svg { width: 13px; height: 13px; transition: transform 0.2s ease; }
+    .svc-link:hover svg { transform: translate(2px,-1px); }
+
+    .svc-img {
+      margin-top: auto;
+      padding-top: 1.75rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      height: 200px;
+    }
+    .svc-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── APPROACH ───────────────────────────────────────────── */
+    .approach-section {
+      background: var(--ink);
+      position: relative; overflow: hidden;
+    }
+
+    .approach-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 10% 60%, rgba(229,90,43,0.12) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .approach-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 7rem; align-items: center;
+    }
+
+    /* Double-Bezel approach image */
+    .ap-bezel-shell {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 2.5rem;
+      padding: 10px;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+    }
+
+    .ap-bezel-core {
+      border-radius: calc(2.5rem - 0.625rem);
+      overflow: hidden; aspect-ratio: 3/4;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .ap-bezel-core img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Badge */
+    .ap-badge-shell {
+      position: absolute; top: 2.5rem; right: -2rem;
+      background: rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 1.5rem; padding: 6px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    }
+    .ap-badge-core {
+      background: var(--orange);
+      border-radius: calc(1.5rem - 0.375rem);
+      padding: 1.1rem 1.4rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .badge-num { font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -0.03em; }
+    .badge-label { font-size: 0.72rem; color: rgba(255,255,255,0.65); margin-top: 0.2rem; }
+
+    .approach-content .s-eyebrow { background: rgba(229,90,43,0.15); border-color: rgba(229,90,43,0.22); }
+    .approach-content .s-title { color: #fff; }
+    .approach-content .s-desc { color: rgba(255,255,255,0.5); margin-top: 1.1rem; max-width: 50ch; }
+
+    .ap-list { list-style: none; margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+    .ap-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .ap-bullet {
+      width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; margin-top: 0.1rem;
+      background: rgba(229,90,43,0.18); border: 1px solid rgba(229,90,43,0.3);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ap-bullet::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+    .ap-text { font-size: 0.9rem; color: rgba(255,255,255,0.6); line-height: 1.75; }
+    .ap-text strong { color: #fff; font-weight: 600; }
+
+    .ap-cta { margin-top: 2.5rem; }
+
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--font); font-size: 0.875rem; font-weight: 700;
+      color: var(--ink); background: #fff;
+      border: none; border-radius: 100px;
+      padding: 0.875rem 0.875rem 0.875rem 1.5rem;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.22s ease, transform 0.15s ease;
+    }
+    .btn-white:hover { background: #f5f5f2; transform: translateY(-2px); }
+    .btn-white .btn-icon { background: rgba(0,0,0,0.06); }
+    .btn-white:hover .btn-icon { transform: translate(2px,-1px) scale(1.08); background: rgba(0,0,0,0.09); }
+
+    /* ── TEAM ───────────────────────────────────────────────── */
+    .team-grid {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 1.25rem; margin-top: 4rem;
+      max-width: 860px;
+    }
+
+    /* Double-Bezel team card */
+    .tm-shell {
+      background: rgba(0,0,0,0.025);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 2.25rem; padding: 8px;
+      transition: transform 0.4s cubic-bezier(0.32,0.72,0,1), box-shadow 0.4s ease;
+    }
+    .tm-shell:hover { transform: translateY(-5px); box-shadow: 0 24px 56px rgba(0,0,0,0.09); }
+
+    .tm-core {
+      background: var(--surface);
+      border-radius: calc(2.25rem - 0.5rem);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+
+    .tm-photo { width: 100%; aspect-ratio: 3/4; overflow: hidden; }
+    .tm-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s ease; }
+    .tm-shell:hover .tm-photo img { transform: scale(1.04); }
+
+    .tm-info { padding: 1.5rem; }
+    .tm-name { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .tm-role { font-size: 0.78rem; font-weight: 700; color: var(--orange); margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tm-bio { font-size: 0.83rem; color: var(--ink-2); line-height: 1.7; margin-top: 0.75rem; }
+
+    /* ── TESTIMONIALS ───────────────────────────────────────── */
+    .testi-section { background: var(--surface); position: relative; z-index: 1; }
+
+    .testi-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 1rem; margin-top: 4rem;
+    }
+
+    /* Double-Bezel testimonial */
+    .tt-shell {
+      background: rgba(0,0,0,0.025);
+      border: 1px solid rgba(0,0,0,0.055);
+      border-radius: 2.25rem; padding: 8px;
+    }
+
+    .tt-core {
+      background: var(--canvas);
+      border-radius: calc(2.25rem - 0.5rem);
+      padding: 2.25rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .tt-shell.featured .tt-core { background: var(--blue-d); }
+
+    .tt-stars { display: flex; gap: 3px; margin-bottom: 1.25rem; }
+    .tt-stars svg { width: 12px; height: 12px; fill: #D4A338; }
+
+    .tt-quote { font-size: 0.95rem; line-height: 1.8; color: var(--ink); margin-bottom: 1.75rem; font-family: var(--serif); }
+    .tt-shell.featured .tt-core .tt-quote { color: rgba(255,255,255,0.9); }
+
+    .tt-author { display: flex; align-items: center; gap: 0.875rem; }
+    .tt-avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--blue); }
+    .tt-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .tt-name { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+    .tt-shell.featured .tt-core .tt-name { color: #fff; }
+    .tt-service { font-size: 0.75rem; color: var(--ink-3); margin-top: 0.15rem; }
+    .tt-shell.featured .tt-core .tt-service { color: rgba(255,255,255,0.45); }
+
+    /* ── CTA ────────────────────────────────────────────────── */
+    .cta-section { position: relative; z-index: 1; }
+
+    .cta-shell {
+      background: rgba(229,90,43,0.06);
+      border: 1px solid rgba(229,90,43,0.12);
+      border-radius: 3rem; padding: 10px;
+      box-shadow: 0 40px 80px rgba(229,90,43,0.08);
+    }
+
+    .cta-core {
+      background: var(--ink);
+      border-radius: calc(3rem - 0.625rem);
+      padding: 5rem 5.5rem;
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 4rem;
+      position: relative; overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    .cta-core::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(229,90,43,0.2) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.2vw, 3rem);
+      font-weight: 600; letter-spacing: -0.03em; line-height: 1.07;
+      color: #fff; position: relative;
+    }
+    .cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.5); line-height: 1.8; max-width: 50ch; margin-top: 0.9rem; position: relative; }
+
+    .cta-btns { display: flex; flex-direction: column; gap: 0.65rem; position: relative; }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 5rem 3.5rem 2.5rem;
+      position: relative; z-index: 1;
+    }
+
+    .ft-inner { max-width: 1400px; margin: 0 auto; }
+
+    .ft-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem; padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .ft-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; margin-bottom: 1rem; }
+    .ft-brand { font-size: 0.95rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .ft-brand-blue { color: var(--blue); }
+    .ft-desc { font-size: 0.82rem; color: rgba(255,255,255,0.35); line-height: 1.75; max-width: 34ch; }
+
+    .ft-col-head { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.25); margin-bottom: 1.25rem; }
+    .ft-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .ft-links a { font-size: 0.83rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .ft-links a:hover { color: #fff; }
+
+    .ft-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; }
+    .ft-copy, .ft-tag { font-size: 0.75rem; color: rgba(255,255,255,0.22); }
+
+    /* ── SCROLL REVEAL ──────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      filter: blur(4px);
+      transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.85s cubic-bezier(0.16,1,0.3,1),
+                  filter 0.85s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.on {
+      opacity: 1; transform: translateY(0); filter: blur(0);
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .hero { grid-template-columns: 1fr; padding: 2rem 2rem 5rem; min-height: auto; }
+      .hero-right { display: none; }
+      .hero-left { padding-top: 8rem; }
+      .trust-inner { grid-template-columns: 1fr 1fr; }
+      .trust-item:nth-child(3) { border-left: none; padding-left: 0; }
+      .svc-header { grid-template-columns: 1fr; }
+      .svc-grid { grid-template-columns: 1fr 1fr; }
+      .svc-shell.hero-card { grid-row: auto; }
+      .approach-grid { grid-template-columns: 1fr; }
+      .ap-bezel-shell { display: none; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .cta-core { grid-template-columns: 1fr; padding: 3.5rem; }
+      .ft-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      #nav .nav-links { display: none; }
+      #nav .nav-btn { display: none; }
+      .ham-btn { display: flex; }
+      .hero { padding: 1.5rem 1.5rem 4rem; }
+      .hero-title { font-size: 2.6rem; }
+      .section-wrap { padding: 5rem 1.5rem; }
+      .svc-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .cta-core { padding: 2.5rem 2rem; }
+      .trust-inner { padding: 0 1.5rem; }
+      footer { padding: 4rem 1.5rem 2rem; }
+      .ft-top { grid-template-columns: 1fr; }
+      .ft-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MOBILE MENU -->
+<div id="mob-menu">
+  <a href="#servicios" onclick="closeMob()">Servicios</a>
+  <a href="#nosotros" onclick="closeMob()">Nosotros</a>
+  <a href="#equipo" onclick="closeMob()">Equipo</a>
+  <a href="#testimonios" onclick="closeMob()">Testimonios</a>
+  <a href="#cita" onclick="closeMob()">Reservar cita</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#inicio" class="nav-logo">
+    <!-- Logo SVG inline -->
+    <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="52" cy="18" r="13" fill="#E55A2B"/>
+      <path d="M70 85 C70 85 20 80 15 50 C10 25 35 10 52 18 C52 18 30 32 38 55 C44 70 70 68 70 85Z" fill="#E55A2B"/>
+      <path d="M52 18 C52 18 72 10 80 28 C88 44 75 60 70 85" stroke="#E55A2B" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-logo-text">
+      salud y<br><span>Bienestar</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+  </ul>
+
+  <a href="#cita" class="nav-btn">
+    Reservar cita
+    <span class="btn-icon">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </span>
+  </a>
+
+  <button class="ham-btn" id="ham" aria-label="Menú" onclick="toggleMob()">
+    <span class="ham-line"></span>
+    <span class="ham-line"></span>
+    <span class="ham-line"></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-left reveal">
+    <div class="eyebrow-pill">
+      <span class="eyebrow-dot"></span>
+      Quiropraxia &amp; Medicina Alternativa
+    </div>
+    <h1 class="hero-title">
+      Tu salud,<br>
+      <em>restaurada</em><br>
+      desde la raíz
+    </h1>
+    <p class="hero-desc">
+      Combinamos quiropraxia clínica y medicina alternativa para tratar el origen real de tu dolor — no solo sus síntomas. Resultados medibles, atención personalizada en Guatemala.
+    </p>
+    <div class="hero-ctas">
+      <a href="#cita" class="btn-primary">
+        Agendar consulta
+        <span class="btn-icon">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </span>
+      </a>
+      <a href="#servicios" class="btn-secondary">Ver servicios</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="dbl-bezel">
+      <div class="dbl-bezel-inner">
+        <img src="https://picsum.photos/seed/chiro-treatment/800/1000" alt="Tratamiento quiropráctico">
+      </div>
+
+      <div class="hero-stat hero-stat-a">
+        <div class="stat-shell">
+          <div class="stat-core">
+            <div class="stat-label">Pacientes atendidos</div>
+            <div class="stat-val">3,847</div>
+            <div class="stat-sub">
+              <span class="eyebrow-dot" style="background:var(--orange)"></span>
+              Activos este mes
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stat hero-stat-b">
+        <div class="stat-shell">
+          <div class="stat-core dark">
+            <div class="stat-label">Tasa de recuperación</div>
+            <div class="stat-val">94.3%</div>
+            <div class="stat-sub">Resultados clínicos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item reveal">
+      <div class="trust-num">17<span class="trust-unit">+</span></div>
+      <div class="trust-label">Años de práctica clínica en Guatemala</div>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-num">3<span class="trust-unit">,847</span></div>
+      <div class="trust-label">Pacientes tratados exitosamente</div>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-num">8</div>
+      <div class="trust-label">Especialidades de medicina alternativa</div>
+    </div>
+    <div class="trust-item reveal">
+      <div class="trust-num">94<span class="trust-unit">.3%</span></div>
+      <div class="trust-label">Índice de satisfacción clínica</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicios">
+  <div class="section-wrap">
+    <div class="svc-header">
+      <div>
+        <div class="s-eyebrow"><span class="s-eyebrow-dot"></span>Especialidades</div>
+        <h2 class="s-title">Medicina que<br>escucha el cuerpo</h2>
+      </div>
+      <p class="s-desc reveal">Cada tratamiento parte de una evaluación completa. No aplicamos protocolos genéricos — diseñamos el plan según tu historial, estructura y objetivos.</p>
+    </div>
+
+    <div class="svc-grid">
+
+      <!-- FEATURED CARD -->
+      <div class="svc-shell hero-card reveal">
+        <div class="svc-core">
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/>
+              <path d="M8 12h4l2-4"/>
+              <path d="M12 16v-4"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Quiropraxia Clínica</h3>
+          <p class="svc-desc">Ajustes vertebrales de precisión para corregir subluxaciones, liberar compresión nerviosa y restaurar el movimiento articular. Protocolo validado con estudio de imagen previo.</p>
+          <a href="#cita" class="svc-link">
+            Agendar sesión
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <div class="svc-img">
+            <img src="https://picsum.photos/seed/spine-adjustment/700/400" alt="Quiropraxia">
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-shell reveal">
+        <div class="svc-core">
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Acupuntura Tradicional</h3>
+          <p class="svc-desc">Estimulación de puntos meridianos para regular el flujo energético y activar la respuesta regenerativa del sistema nervioso. Sin efectos secundarios.</p>
+        </div>
+      </div>
+
+      <div class="svc-shell reveal">
+        <div class="svc-core">
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Medicina Natural</h3>
+          <p class="svc-desc">Fitoterapia, suplementación ortomolecular y homeopatía integradas con diagnóstico funcional para tratar el origen metabólico de tu condición.</p>
+        </div>
+      </div>
+
+      <div class="svc-shell reveal">
+        <div class="svc-core">
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Masaje Terapéutico</h3>
+          <p class="svc-desc">Tejido profundo, liberación miofascial y drenaje linfático aplicados con protocolo clínico. Tratamiento específico, no solo relajación.</p>
+        </div>
+      </div>
+
+      <div class="svc-shell reveal">
+        <div class="svc-core">
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+          </div>
+          <h3 class="svc-name">Rehabilitación Física</h3>
+          <p class="svc-desc">Ejercicio terapéutico y neurorehabilitación para recuperar movilidad, estabilidad postural y control neuromuscular tras lesión o disfunción crónica.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach-section" id="nosotros">
+  <div class="section-wrap">
+    <div class="approach-grid">
+
+      <div class="approach-visual reveal" style="position:relative;">
+        <div class="ap-bezel-shell">
+          <div class="ap-bezel-core">
+            <img src="https://picsum.photos/seed/wellness-clinic/600/800" alt="Consultorio Salud y Bienestar">
+          </div>
+        </div>
+        <div class="ap-badge-shell">
+          <div class="ap-badge-core">
+            <div class="badge-num">+17</div>
+            <div class="badge-label">Años de experiencia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="approach-content reveal">
+        <div class="s-eyebrow"><span class="s-eyebrow-dot"></span>Nuestro enfoque</div>
+        <h2 class="s-title">Tratar la causa,<br>no enmascarar<br>el síntoma</h2>
+        <p class="s-desc">La medicina convencional suprime síntomas. En Salud y Bienestar identificamos el origen biomecánico, metabólico o funcional de cada condición y construimos un protocolo de corrección real.</p>
+        <ul class="ap-list">
+          <li class="ap-item">
+            <span class="ap-bullet"></span>
+            <span class="ap-text"><strong>Diagnóstico integral:</strong> análisis postural, pruebas funcionales e historial clínico completo para un mapa exacto de tu salud.</span>
+          </li>
+          <li class="ap-item">
+            <span class="ap-bullet"></span>
+            <span class="ap-text"><strong>Plan personalizado:</strong> ningún tratamiento es idéntico. Diseñamos el protocolo según tu estructura, respuesta clínica y objetivos.</span>
+          </li>
+          <li class="ap-item">
+            <span class="ap-bullet"></span>
+            <span class="ap-text"><strong>Seguimiento continuo:</strong> medimos resultados en cada sesión y ajustamos el protocolo en función de tu progreso real.</span>
+          </li>
+          <li class="ap-item">
+            <span class="ap-bullet"></span>
+            <span class="ap-text"><strong>Educación al paciente:</strong> te enseñamos a sostener los avances fuera del consultorio con hábitos correctivos precisos.</span>
+          </li>
+        </ul>
+        <div class="ap-cta">
+          <a href="#cita" class="btn-white">
+            Consulta gratuita
+            <span class="btn-icon">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="equipo">
+  <div class="section-wrap">
+    <div style="max-width:580px">
+      <div class="s-eyebrow"><span class="s-eyebrow-dot"></span>Especialistas</div>
+      <h2 class="s-title">El equipo detrás de tu recuperación</h2>
+    </div>
+    <div class="team-grid">
+      <div class="tm-shell reveal">
+        <div class="tm-core">
+          <div class="tm-photo">
+            <img src="https://picsum.photos/seed/marleni-jolon/400/533" alt="Marleni Jolon">
+          </div>
+          <div class="tm-info">
+            <div class="tm-name">Marleni Jolon</div>
+            <div class="tm-role">Medicina Alternativa</div>
+            <p class="tm-bio">Especialista en terapias naturales y medicina alternativa con años de experiencia en bienestar integral en Guatemala.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tm-shell reveal">
+        <div class="tm-core">
+          <div class="tm-photo">
+            <img src="https://picsum.photos/seed/edgar-orrego/400/533" alt="Edgar Orrego">
+          </div>
+          <div class="tm-info">
+            <div class="tm-name">Edgar Orrego</div>
+            <div class="tm-role">Quiropraxia Clínica</div>
+            <p class="tm-bio">Quiropráctico certificado especializado en ajustes vertebrales, corrección postural y rehabilitación del sistema músculo-esquelético.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonios">
+  <div class="section-wrap">
+    <div class="s-eyebrow"><span class="s-eyebrow-dot"></span>Testimonios</div>
+    <h2 class="s-title">Lo que dicen nuestros pacientes</h2>
+    <div class="testi-grid">
+
+      <div class="tt-shell featured reveal">
+        <div class="tt-core">
+          <div class="tt-stars">
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+          </div>
+          <p class="tt-quote">"Llevaba 3 años con dolor lumbar crónico que ningún médico convencional pudo resolver. Tras 8 sesiones, recuperé el 90% de mi movilidad. El diagnóstico fue completamente diferente a todo lo que me habían dicho antes."</p>
+          <div class="tt-author">
+            <div class="tt-avatar"><img src="https://picsum.photos/seed/patient-gt1/80/80" alt=""></div>
+            <div>
+              <div class="tt-name" style="color:#fff">Mariana Hoffmann</div>
+              <div class="tt-service">Quiropraxia lumbar — 8 sesiones</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tt-shell reveal">
+        <div class="tt-core">
+          <div class="tt-stars">
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+          </div>
+          <p class="tt-quote">"La acupuntura transformó mis migrañas crónicas. Pasé de 12 episodios al mes a 1. Ningún fármaco había logrado eso en 5 años de tratamiento."</p>
+          <div class="tt-author">
+            <div class="tt-avatar"><img src="https://picsum.photos/seed/patient-gt2/80/80" alt=""></div>
+            <div>
+              <div class="tt-name">Rodrigo Asencio</div>
+              <div class="tt-service">Acupuntura neurológica</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tt-shell reveal">
+        <div class="tt-core">
+          <div class="tt-stars">
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+            <svg viewBox="0 0 16 16"><path d="M8 1l1.9 4 4.1.6-3 3 .7 4.3L8 10.8l-3.7 2.1.7-4.3-3-3 4.1-.6z"/></svg>
+          </div>
+          <p class="tt-quote">"El protocolo de medicina natural para mi tiroides fue exacto. Mejora visible en 6 semanas, confirmada en laboratorio."</p>
+          <div class="tt-author">
+            <div class="tt-avatar"><img src="https://picsum.photos/seed/patient-gt3/80/80" alt=""></div>
+            <div>
+              <div class="tt-name">Catalina Briseño</div>
+              <div class="tt-service">Medicina funcional — tiroides</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cita">
+  <div class="section-wrap" style="padding-top:0">
+    <div class="cta-shell">
+      <div class="cta-core">
+        <div>
+          <h2 class="cta-title">Comienza tu recuperación hoy</h2>
+          <p class="cta-sub">La primera consulta incluye evaluación postural completa, revisión de historial clínico y diseño del plan de tratamiento personalizado. Sin compromiso de continuidad.</p>
+        </div>
+        <div class="cta-btns">
+          <a href="tel:+50212345678" class="btn-white">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round">
+              <path d="M13.5 9.5c-.9-.3-1.8-.5-2.5-.5-.5 0-.8.3-1.1.6l-.6.6C7.8 9.4 6.6 8.2 5.8 6.7l.6-.6C6.7 5.8 7 5.5 7 5c0-.7-.2-1.6-.5-2.5C6.2 1.9 5.7 1.5 5 1.5c-1.9 0-3.5 1.6-3.5 3.5 0 5 4 9 9 9 1.9 0 3.5-1.6 3.5-3.5 0-.7-.4-1.2-1-1.5z"/>
+            </svg>
+            Llamar ahora
+            <span class="btn-icon" style="background:rgba(0,0,0,0.06)">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </a>
+          <a href="https://www.facebook.com/salud.bienestargt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;font-family:var(--font);font-size:.875rem;font-weight:600;color:rgba(255,255,255,.65);border:1.5px solid rgba(255,255,255,.15);border-radius:100px;padding:.875rem 1.5rem;text-decoration:none;transition:border-color .22s,color .22s,transform .15s ease" onmouseover="this.style.borderColor='rgba(255,255,255,.38)';this.style.color='#fff'" onmouseout="this.style.borderColor='rgba(255,255,255,.15)';this.style.color='rgba(255,255,255,.65)'">
+            Escribir en Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div>
+        <div class="ft-logo">
+          <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+            <circle cx="52" cy="18" r="13" fill="#E55A2B"/>
+            <path d="M70 85 C70 85 20 80 15 50 C10 25 35 10 52 18 C52 18 30 32 38 55 C44 70 70 68 70 85Z" fill="#E55A2B"/>
+            <path d="M52 18 C52 18 72 10 80 28 C88 44 75 60 70 85" stroke="#E55A2B" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="ft-brand">salud y <span class="ft-brand-blue">Bienestar</span></div>
+        </div>
+        <p class="ft-desc">Quiropraxia clínica y medicina alternativa en Guatemala. Tratamos el origen de tu condición — no sus síntomas.</p>
+      </div>
+      <div>
+        <div class="ft-col-head">Servicios</div>
+        <ul class="ft-links">
+          <li><a href="#servicios">Quiropraxia</a></li>
+          <li><a href="#servicios">Acupuntura</a></li>
+          <li><a href="#servicios">Medicina Natural</a></li>
+          <li><a href="#servicios">Masaje Terapéutico</a></li>
+          <li><a href="#servicios">Rehabilitación</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-head">Centro</div>
+        <ul class="ft-links">
+          <li><a href="#nosotros">Nuestro enfoque</a></li>
+          <li><a href="#equipo">El equipo</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#cita">Agendar cita</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-head">Contacto</div>
+        <ul class="ft-links">
+          <li><a href="https://www.facebook.com/salud.bienestargt" target="_blank">Facebook</a></li>
+          <li><a href="tel:+50212345678">+502 1234-5678</a></li>
+          <li><a href="#">Guatemala, GT</a></li>
+          <li><a href="#">Lun–Vie 8:00–18:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span class="ft-copy">© 2026 Salud y Bienestar Guatemala. Todos los derechos reservados.</span>
+      <span class="ft-tag">Salud natural con rigor clínico.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal with blur fade-up
+  const revealEls = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver((entries) => {
+    let d = 0;
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), d);
+        d += 85;
+        revObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -32px 0px' });
+  revealEls.forEach(el => revObs.observe(el));
+
+  // Nav scroll solidify
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // Magnetic buttons
+  document.querySelectorAll('.btn-primary, .btn-secondary, .btn-white, .nav-btn').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.16;
+      const y = (e.clientY - r.top - r.height / 2) * 0.16;
+      btn.style.transform = `translate(${x}px, ${y}px) translateY(-2px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+  });
+
+  // Mobile hamburger
+  function toggleMob() {
+    const ham = document.getElementById('ham');
+    const mob = document.getElementById('mob-menu');
+    ham.classList.toggle('open');
+    mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function closeMob() {
+    document.getElementById('ham').classList.remove('open');
+    document.getElementById('mob-menu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); closeMob(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
